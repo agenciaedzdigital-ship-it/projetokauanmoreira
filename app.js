@@ -41,3 +41,53 @@ document.querySelectorAll('[data-project]').forEach(button => button.addEventLis
 }));
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+
+const carousel = document.querySelector('#project-carousel');
+const previous = document.querySelector('.carousel-prev');
+const next = document.querySelector('.carousel-next');
+const dots = document.querySelector('.carousel-dots');
+const controls = document.querySelector('.carousel-controls');
+let stops = [];
+let activeStop = 0;
+function refreshCarousel() {
+  const maximum = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+  const origin = carousel.getBoundingClientRect().left;
+  const positions = Array.from(carousel.querySelectorAll('.project:not([hidden])'), card =>
+    Math.min(maximum, Math.max(0, card.getBoundingClientRect().left - origin + carousel.scrollLeft))
+  );
+  stops = positions.filter((position, index) => index === 0 || position - positions[index - 1] > 2);
+  controls.hidden = stops.length < 2;
+  if (dots.children.length !== stops.length) {
+    dots.replaceChildren(...stops.map((_, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Ir para página ' + (index + 1));
+      button.addEventListener('click', () => goToStop(index));
+      return button;
+    }));
+  }
+  updateCarousel();
+}
+function updateCarousel() {
+  activeStop = stops.reduce((best, position, index) =>
+    Math.abs(position - carousel.scrollLeft) < Math.abs(stops[best] - carousel.scrollLeft) ? index : best, 0);
+  previous.disabled = activeStop <= 0;
+  next.disabled = activeStop >= stops.length - 1;
+  Array.from(dots.children).forEach((button, index) => {
+    if (index === activeStop) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+}
+function goToStop(index) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  carousel.scrollTo({left: stops[Math.max(0, Math.min(index, stops.length - 1))] || 0, behavior: reduceMotion ? 'auto' : 'smooth'});
+}
+previous.addEventListener('click', () => goToStop(activeStop - 1));
+next.addEventListener('click', () => goToStop(activeStop + 1));
+carousel.addEventListener('scroll', updateCarousel, {passive: true});
+document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+  carousel.scrollLeft = 0;
+  refreshCarousel();
+}));
+window.addEventListener('resize', refreshCarousel);
+refreshCarousel();

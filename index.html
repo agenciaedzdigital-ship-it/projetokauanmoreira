@@ -42,7 +42,7 @@
  <section id="projetos" class="section">
   <div class="section-title"><div><div class="tiny">PORTFÓLIO</div><h2>Projetos em destaque</h2></div><span class="section-note">Estratégias por segmento</span></div>
   <div class="filters" aria-label="Filtrar projetos"><button class="active" data-filter="all" aria-pressed="true">Todos</button><button data-filter="veiculos" aria-pressed="false">Veículos</button><button data-filter="energia" aria-pressed="false">Energia</button><button data-filter="varejo" aria-pressed="false">Varejo</button></div>
-  <div class="project-grid">
+  <div class="project-grid" id="project-carousel" aria-label="Projetos em carrossel">
    <article class="project" data-category="veiculos">
     <div class="project-art auto-art">
      <div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i></div><svg viewBox="0 0 300 115" aria-hidden="true"><path d="M19 74 34 57 74 51 104 27 193 27 225 50 263 58 280 78 270 90H27Z M80 50 109 33H143V50Z M151 33H189L213 50H151Z" fill="#34475c" stroke="#b0c4d8" stroke-width="2.5"/><circle cx="68" cy="86" r="13" fill="#141c27" stroke="#a9bfd3" stroke-width="3"/><circle cx="232" cy="86" r="13" fill="#141c27" stroke="#a9bfd3" stroke-width="3"/></svg></div>
@@ -59,6 +59,13 @@
     <div class="project-art retail-art"><div class="retail-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="retail-content"><div class="screen"><div></div></div><div class="mini-lines"><i></i><i></i><i></i></div></div></div></div>
     <div class="project-info"><div class="tiny">VAREJO</div><h3>Eletro Vale</h3><p>Divulgação de produtos com atendimento para compras à vista e no boleto.</p><button class="detail" data-project="retail">Ver estratégia <span>↗</span></button></div>
    </article>
+  </div>
+  <div class="carousel-controls" aria-label="Navegação dos projetos">
+   <div class="carousel-dots" aria-label="Páginas do carrossel"></div>
+   <div class="carousel-arrows">
+    <button type="button" class="carousel-prev" aria-label="Projetos anteriores" aria-controls="project-carousel">←</button>
+    <button type="button" class="carousel-next" aria-label="Próximos projetos" aria-controls="project-carousel">→</button>
+   </div>
   </div>
  </section>
  <section id="servicos" class="section divided">

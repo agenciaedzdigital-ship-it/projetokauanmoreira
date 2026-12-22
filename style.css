@@ -17,3 +17,29 @@
 .art.portrait img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:62% 36%;filter:none;mask-image:linear-gradient(to right,transparent 0%,#000 20%,#000 100%)}
 @media(max-width:850px){.hero-layout{min-height:440px}.art.portrait{min-height:440px}.art.portrait img{object-position:65% center}}
 @media(max-width:640px){.hero-layout{padding-block:0;gap:0}.hero-copy{padding-block:28px 12px}.art.portrait{min-height:0;height:clamp(285px,85vw,450px);margin:0 -16px}.art.portrait img{width:100%;height:100%;object-position:60% 35%;mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 100%)}}
+
+/* Projetos com navegação horizontal e suporte a gestos. */
+.project-grid{display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain}
+.project-grid::-webkit-scrollbar{display:none}
+.project-grid .project{flex:0 0 calc((100% - 15px)/2);min-width:0;scroll-snap-align:start}
+.carousel-controls,.carousel-arrows,.carousel-dots{display:flex;align-items:center}
+.carousel-controls{justify-content:space-between;margin-top:14px}
+.carousel-arrows,.carousel-dots{gap:8px}
+.carousel-arrows button{width:40px;height:40px;border:1px solid #47566a;border-radius:50%;color:#dce7f5;background:#202a37;font-size:21px;line-height:1}
+.carousel-arrows button:disabled{opacity:.38;cursor:default}
+.carousel-dots button{width:10px;height:10px;padding:0;border:0;border-radius:20px;background:#526174}
+.carousel-dots button[aria-current="true"]{width:25px;background:#91b9ff}
+@media(max-width:640px){
+ .hero-layout{display:grid;grid-template-columns:53% 47%;grid-template-areas:"eyebrow eyebrow" "name portrait" "question question" "description description" "actions actions" "location location";align-items:center;gap:0;padding:22px 0 20px;min-height:0}
+ .hero-copy{display:contents}
+ .hero-copy .eyebrow{grid-area:eyebrow;margin-bottom:12px}
+ .hero-copy h1{grid-area:name;position:relative;z-index:1;width:max-content;font-size:clamp(50px,16.5vw,100px);line-height:.87;margin:0;letter-spacing:-.065em}
+ .art.portrait{grid-area:portrait;position:relative;z-index:2;align-self:stretch;height:auto;min-height:clamp(115px,32vw,205px);margin:0 0 0 -18px;overflow:hidden;pointer-events:none}
+ .art.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 34%;mask-image:linear-gradient(to right,transparent 0%,#000 17%,#000 100%);filter:none}
+ .hero-copy>p.hero-question{grid-area:question;position:relative;z-index:3;margin:13px 0 7px;font-size:clamp(18px,5vw,23px)}
+ .hero-copy>p.hero-question+p{grid-area:description;margin:0 0 16px;font-size:16px;line-height:1.5}
+ .hero-copy .actions{grid-area:actions}
+ .hero-copy .location{grid-area:location;margin-top:13px}
+ .project-grid .project{flex-basis:88%}
+ .carousel-arrows button{width:42px;height:42px}
+}
